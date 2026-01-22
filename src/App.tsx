@@ -5,6 +5,7 @@ function App() {
     const [todos, setTodos] = useState<Todo[]>([]);
     const [curTodo, setCurTodo] = useState('');
     const [curNote, setCurNote] = useState('');
+    const [error, setError] = useState('');
 
     useEffect(() => {
         console.log("This will run everytime")
@@ -27,6 +28,13 @@ function App() {
                 body: JSON.stringify({ title: curTodo, notes: curNote })
             });
             const data = await res.json();
+
+            if (!res.ok) {
+                setError(data.error);
+                throw new Error(data.error)
+            }
+
+            setError('');
             setTodos(todos => [...todos, data])
             setCurTodo('')
         }
@@ -79,6 +87,9 @@ function App() {
 
                     {/* todo items */}
                     <div className="space-y-3">
+                        {error &&
+                            <div className="text-slate-800 font-semibold border border-red-200 bg-red-200 mb-2 p-2 rounded-2xl">{error}</div>
+                        }
                         {todos.length > 0 &&
                             todos.filter(todo => todo.completed !== true)
                                 .map(todo => (
