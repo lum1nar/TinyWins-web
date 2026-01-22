@@ -35,6 +35,23 @@ function App() {
         }
     }
 
+    const deleteTodo = async (id: number) => {
+        try {
+            const res = await fetch(`http://localhost:3000/todos/${id}`, {
+                method: "DELETE",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+            });
+            const deletedentry = await res.json();
+            setTodos(todos => todos.filter(todo => todo.id !== deletedentry.todo.id))
+            console.log(deletedentry)
+        }
+        catch (err) {
+            console.log(err)
+        }
+    }
+
     return (
         <>
             <div className="min-h-screen bg-slate-100 flex justify-center items-center">
@@ -45,22 +62,28 @@ function App() {
 
                     {/* todo items */}
                     <div className="space-y-3">
-                        {todos && todos.map(todo => (
-                            <div className="flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition">
+                        {todos.length > 0 && todos.map(todo => (
+                            <div key={todo.id} className="flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition">
                                 <div className="flex items-center gap-3">
-                                    <input type="checkbox" className="w-6 h-6 accent-blue-500 " />
+                                    <input type="checkbox" className="appearance-none w-6 h-6 rounded-full border-2 border-slate-300 checked:bg-blue-500 checked:border-blue-500 transition cursor-pointer " />
                                     <span className="text-slate-700">{todo.title}</span>
                                 </div>
-                                <button className="text-slate-400 hover:text-red-500 transition">x</button>
+                                <button onClick={() => deleteTodo(todo.id)} className="text-slate-400 hover:text-red-500 transition">X</button>
                             </div>
                         ))}
                         <div className="flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition">
                             <input
                                 type="text"
                                 placeholder="新增待辦事項..."
-                                className="flex-1 text-slate-700 focus:outline-none"
+                                className="flex-1 text-slate-700 focus:outline-none "
                                 value={curTodo}
                                 onChange={e => setCurTodo(e.target.value)}
+                                onKeyDown={e => {
+                                    if (e.key === "Enter") {
+                                        addTodo();
+                                    }
+                                }
+                                }
                             />
                             <button onClick={addTodo} className="text-2xl text-slate-400 hover:text-blue-500 transition">+</button>
                         </div>
