@@ -1,140 +1,24 @@
 import { useState, useEffect } from 'react'
-import type { Todo } from './types'
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom"
+import Todo from "./Todo.tsx"
+import Login from "./Login.tsx"
+import Register from "./Register.tsx"
 
+/* Todo
+* onLogin
+* Logout
+* useNavigate
+*/
 function App() {
-    const [todos, setTodos] = useState<Todo[]>([]);
-    const [curTodo, setCurTodo] = useState('');
-    const [curNote, setCurNote] = useState('');
-    const [error, setError] = useState('');
-
-    useEffect(() => {
-        console.log("This will run everytime")
-        const loadResponse = async () => {
-            const res = await fetch("http://localhost:3000/todos");
-            const data = await res.json();
-            setTodos(data);
-        };
-        loadResponse();
-    }, [])
-
-    const addTodo = async () => {
-        try {
-
-            const res = await fetch("http://localhost:3000/todos", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ title: curTodo, notes: curNote })
-            });
-            const data = await res.json();
-
-            if (!res.ok) {
-                setError(data.error);
-                throw new Error(data.error)
-            }
-
-            setError('');
-            setTodos(todos => [...todos, data])
-            setCurTodo('')
-        }
-        catch (err) {
-            console.log(err)
-        }
-    }
-
-    const deleteTodo = async (id: number) => {
-        try {
-            const res = await fetch(`http://localhost:3000/todos/${id}`, {
-                method: "DELETE",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-            });
-            const deletedEntry = await res.json();
-            setTodos(todos => todos.filter(todo => todo.id !== deletedEntry.todo.id))
-            console.log(deletedEntry)
-        }
-        catch (err) {
-            console.log(err)
-        }
-    }
-
-    const toggleTodo = async (id: number) => {
-        try {
-            const res = await fetch(`http://localhost:3000/todos/${id}/toggle`, {
-                method: "PATCH",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-            });
-            const patchedEntry = await res.json();
-            setTodos(todos => todos.map(todo => todo.id == patchedEntry.todo.id ? patchedEntry.todo : todo))
-            console.log(patchedEntry)
-        }
-        catch (err) {
-            console.log(err)
-        }
-    }
 
     return (
-        <>
-            <div className="min-h-screen bg-slate-100 flex justify-center items-center">
-                <div className="w-full max-w-md bg-white rounded-2xl text-center shadow-lg p-6">
-                    <h1 className="text-2xl font-semibold text-slate-800 text-center mb-6">
-                        Todo List
-                    </h1>
-
-                    {/* todo items */}
-                    <div className="space-y-3">
-                        {error &&
-                            <div className="text-slate-800 font-semibold border border-red-200 bg-red-200 mb-2 p-2 rounded-2xl">{error}</div>
-                        }
-                        {todos.length > 0 &&
-                            todos.filter(todo => todo.completed !== true)
-                                .map(todo => (
-                                    <div key={todo.id} className="flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition">
-                                        <div className="flex items-center gap-3">
-                                            <input type="checkbox" checked={todo.completed} onChange={() => toggleTodo(todo.id)} className="appearance-none w-6 h-6 rounded-full border-2 border-slate-300 checked:bg-blue-500 checked:border-blue-500 transition cursor-pointer " />
-                                            <span className="text-slate-700">{todo.title}</span>
-                                        </div>
-                                        <button onClick={() => deleteTodo(todo.id)} className="text-slate-400 hover:text-red-500 transition">X</button>
-                                    </div>
-                                ))}
-                        {todos.length > 0 &&
-                            todos.filter(todo => todo.completed == true)
-                                .reverse()
-                                .map(todo => (
-                                    <div key={todo.id} className="flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition">
-                                        <div className="flex items-center gap-3">
-                                            <input type="checkbox" checked={todo.completed} onChange={() => toggleTodo(todo.id)} className="appearance-none w-6 h-6 rounded-full border-2 border-slate-300 checked:bg-blue-500 checked:border-blue-500 transition cursor-pointer " />
-                                            <span className="text-slate-700">{todo.title}</span>
-                                        </div>
-                                        <button onClick={() => deleteTodo(todo.id)} className="text-slate-400 hover:text-red-500 transition">X</button>
-                                    </div>
-                                ))}
-                        <div className="flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition">
-                            <input
-                                type="text"
-                                placeholder="新增待辦事項..."
-                                className="flex-1 text-slate-700 focus:outline-none "
-                                value={curTodo}
-                                onChange={e => setCurTodo(e.target.value)}
-                                onKeyDown={e => {
-                                    if (e.key === "Enter") {
-                                        addTodo();
-                                    }
-                                }
-                                }
-                            />
-                            <button onClick={addTodo} className="text-2xl text-slate-400 hover:text-blue-500 transition">+</button>
-                        </div>
-
-                    </div>
-                </div>
-            </div >
-
-        </>
+        <Router>
+            <Routes>
+                <Route path='/' element={<Todo />} />
+                <Route path='/login' element={<Login />} />
+                <Route path='/register' element={<Register />} />
+            </Routes>
+        </Router>
     )
 }
 
