@@ -27,7 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<{ id: number, username: string, email: string } | null>(null);
     const [loading, setLoading] = useState(true)
 
-    const API_URL = import.meta.env.VITE_NODE_ENV == "production" ? import.meta.env.API_RUL : "http://localhost:3000";
+    const API_URL = import.meta.env.VITE_NODE_ENV == "production" ? import.meta.env.VITE_API_URL : "http://localhost:3000";
 
     useEffect(() => {
         const checkLogin = async () => {
@@ -67,6 +67,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         try {
             setLoading(true);
             // console.log(curEmail, curPassword)
+            console.log(API_URL)
+            console.log(import.meta.env.VITE_NODE_ENV)
+            console.log(import.meta.env.VITE_API_URL)
+
             const res = await fetch(`${API_URL}/login`, {
                 method: "POST",
                 headers: {

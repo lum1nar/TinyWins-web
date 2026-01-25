@@ -5,7 +5,7 @@ export default function Register() {
     const [curEmail, setCurEmail] = useState<string>('')
     const [curPassword, setCurPassword] = useState<string>('')
     const [curUsername, setCurUsername] = useState<string>('')
-    const API_URL = import.meta.env.VITE_NODE_ENV == "production" ? import.meta.env.API_RUL : "http://localhost:3000";
+    const API_URL = import.meta.env.VITE_NODE_ENV == "production" ? import.meta.env.VITE_API_URL : "http://localhost:3000";
 
     const navigate = useNavigate();
 

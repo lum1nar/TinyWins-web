@@ -3,7 +3,7 @@ import type { Todo } from './types'
 import { useAuthContext } from './AuthContext.tsx';
 
 export default function Todo() {
-    const API_URL = import.meta.env.VITE_NODE_ENV == "production" ? import.meta.env.API_RUL : "http://localhost:3000";
+    const API_URL = import.meta.env.VITE_NODE_ENV == "production" ? import.meta.env.VITE_API_URL : "http://localhost:3000";
     const [todos, setTodos] = useState<Todo[]>([]);
     const [curTodo, setCurTodo] = useState('');
     const [error, setError] = useState('');
