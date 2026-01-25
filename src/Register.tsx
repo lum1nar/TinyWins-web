@@ -13,7 +13,7 @@ export default function Register() {
         // console.log(curEmail, curPassword)
         try {
 
-            const res = await fetch("${API_URL}/register", {
+            const res = await fetch(`${API_URL}/register`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

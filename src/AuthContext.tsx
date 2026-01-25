@@ -1,7 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 
 import type { ReactNode } from 'react'
-import { useNavigate } from 'react-router-dom';
 
 type User = { id: number, email: string, username: string } | null;
 
@@ -105,6 +104,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 headers: { "Content-Type": "application/json" },
                 credentials: "include"
             })
+            if (!res.ok) {
+                throw Error("登出失敗")
+            }
             setUser(null);
         }
         catch (err) {

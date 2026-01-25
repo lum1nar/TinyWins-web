@@ -6,7 +6,6 @@ export default function Todo() {
     const API_URL = import.meta.env.VITE_NODE_ENV == "production" ? import.meta.env.API_RUL : "http://localhost:3000";
     const [todos, setTodos] = useState<Todo[]>([]);
     const [curTodo, setCurTodo] = useState('');
-    const [curNote, setCurNote] = useState('');
     const [error, setError] = useState('');
     const { user, Logout } = useAuthContext();
 
@@ -32,7 +31,7 @@ export default function Todo() {
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ title: curTodo, notes: curNote }),
+                body: JSON.stringify({ title: curTodo }),
                 credentials: "include"
             });
             const data = await res.json();
@@ -95,9 +94,10 @@ export default function Todo() {
 
                         <div className="flex w-full justify-between items-center h-16 px-4">
                             {/* 左邊 username */}
-                            <div className="text-lg font-semibold text-slate-800">
-                                {user.username}'s Todo List
-                            </div>
+                            {user &&
+                                <div className="text-lg font-semibold text-slate-800">
+                                    {user.username}'s Todo List
+                                </div>}
 
                             {/* 右邊 logout */}
                             <button
