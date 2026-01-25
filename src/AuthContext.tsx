@@ -28,12 +28,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<{ id: number, username: string, email: string } | null>(null);
     const [loading, setLoading] = useState(true)
 
+    const API_URL = import.meta.env.VITE_NODE_ENV == "production" ? import.meta.env.API_RUL : "http://localhost:3000";
+
     useEffect(() => {
         const checkLogin = async () => {
 
             console.log("Checking Authentication");
             try {
-                const res = await fetch("http://localhost:3000/me",
+                const res = await fetch(`${API_URL}/me`,
                     {
                         method: "GET",
                         headers: {
@@ -66,7 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         try {
             setLoading(true);
             // console.log(curEmail, curPassword)
-            const res = await fetch("http://localhost:3000/login", {
+            const res = await fetch(`${API_URL}/login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -98,7 +100,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const Logout = async () => {
         try {
             setLoading(true)
-            const res = await fetch("http://localhost:3000/logout", {
+            const res = await fetch(`${API_URL}/logout`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include"

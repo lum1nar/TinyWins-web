@@ -3,6 +3,7 @@ import type { Todo } from './types'
 import { useAuthContext } from './AuthContext.tsx';
 
 export default function Todo() {
+    const API_URL = import.meta.env.VITE_NODE_ENV == "production" ? import.meta.env.API_RUL : "http://localhost:3000";
     const [todos, setTodos] = useState<Todo[]>([]);
     const [curTodo, setCurTodo] = useState('');
     const [curNote, setCurNote] = useState('');
@@ -14,7 +15,7 @@ export default function Todo() {
     useEffect(() => {
         console.log("This will run everytime")
         const loadResponse = async () => {
-            const res = await fetch("http://localhost:3000/todos", {
+            const res = await fetch(`${API_URL}/todos`, {
                 credentials: "include"
             });
             const data = await res.json();
@@ -26,7 +27,7 @@ export default function Todo() {
     const addTodo = async () => {
         try {
 
-            const res = await fetch("http://localhost:3000/todos", {
+            const res = await fetch(`${API_URL}/todos`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -52,7 +53,7 @@ export default function Todo() {
 
     const deleteTodo = async (id: number) => {
         try {
-            const res = await fetch(`http://localhost:3000/todos/${id}`, {
+            const res = await fetch(`${API_URL}/todos/${id}`, {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json"
@@ -70,7 +71,7 @@ export default function Todo() {
 
     const toggleTodo = async (id: number) => {
         try {
-            const res = await fetch(`http://localhost:3000/todos/${id}/toggle`, {
+            const res = await fetch(`${API_URL}/todos/${id}/toggle`, {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json"
