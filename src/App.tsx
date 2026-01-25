@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 import Todo from "./Todo.tsx"
 import Login from "./Login.tsx"
 import Register from "./Register.tsx"
+import { AuthProvider } from "./AuthContext.tsx"
+import { ProtectedRoute } from './ProtectedRoute.tsx'
 
 /* Todo
 * onLogin
@@ -10,15 +12,22 @@ import Register from "./Register.tsx"
 * useNavigate
 */
 function App() {
+    // console.log(user, isLoggedIn, loading);
 
     return (
-        <Router>
-            <Routes>
-                <Route path='/' element={<Todo />} />
-                <Route path='/login' element={<Login />} />
-                <Route path='/register' element={<Register />} />
-            </Routes>
-        </Router>
+        <AuthProvider>
+            <Router>
+                <Routes>
+                    <Route path='/' element={
+                        <ProtectedRoute>
+                            <Todo />
+                        </ProtectedRoute>
+                    } />
+                    <Route path='/login' element={<Login />} />
+                    <Route path='/register' element={<Register />} />
+                </Routes>
+            </Router>
+        </AuthProvider >
     )
 }
 

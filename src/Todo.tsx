@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react'
 import type { Todo } from './types'
+import { useAuthContext } from './AuthContext.tsx';
 
 export default function Todo() {
     const [todos, setTodos] = useState<Todo[]>([]);
     const [curTodo, setCurTodo] = useState('');
     const [curNote, setCurNote] = useState('');
     const [error, setError] = useState('');
+    const { user, Logout } = useAuthContext();
+
+    // console.log(user);
 
     useEffect(() => {
         console.log("This will run everytime")
@@ -18,6 +22,7 @@ export default function Todo() {
         };
         loadResponse();
     }, [])
+
     const addTodo = async () => {
         try {
 
@@ -26,7 +31,8 @@ export default function Todo() {
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ title: curTodo, notes: curNote })
+                body: JSON.stringify({ title: curTodo, notes: curNote }),
+                credentials: "include"
             });
             const data = await res.json();
 
@@ -51,6 +57,7 @@ export default function Todo() {
                 headers: {
                     "Content-Type": "application/json"
                 },
+                credentials: "include"
             });
             const deletedEntry = await res.json();
             setTodos(todos => todos.filter(todo => todo.id !== deletedEntry.todo.id))
@@ -68,6 +75,7 @@ export default function Todo() {
                 headers: {
                     "Content-Type": "application/json"
                 },
+                credentials: "include"
             });
             const patchedEntry = await res.json();
             setTodos(todos => todos.map(todo => todo.id == patchedEntry.todo.id ? patchedEntry.todo : todo))
@@ -82,10 +90,24 @@ export default function Todo() {
         <>
             <div className="min-h-screen bg-slate-100 flex justify-center items-center">
                 <div className="w-full max-w-md bg-white rounded-2xl text-center shadow-lg p-6">
-                    <h1 className="text-2xl font-semibold text-slate-800 text-center mb-6">
-                        Todo List
-                    </h1>
+                    <div className="h-full flex justify-evenly items-center">
 
+                        <div className="flex w-full justify-between items-center h-16 px-4">
+                            {/* 左邊 username */}
+                            <div className="text-lg font-semibold text-slate-800">
+                                {user.username}'s Todo List
+                            </div>
+
+                            {/* 右邊 logout */}
+                            <button
+                                onClick={Logout}
+                                className="px-4 py-2 rounded-xl bg-red-100 hover:bg-red-200 text-slate-800 font-medium transition"
+                            >
+                                Logout
+                            </button>
+                        </div>
+
+                    </div>
                     {/* todo items */}
                     <div className="space-y-3">
                         {error &&

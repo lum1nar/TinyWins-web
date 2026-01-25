@@ -1,30 +1,20 @@
 import { useNavigate } from "react-router-dom"
 import { useState } from "react"
+import { useAuthContext } from "./AuthContext";
 
 export default function Login() {
     const navigate = useNavigate();
     const [curEmail, setCurEmail] = useState<string>('')
     const [curPassword, setCurPassword] = useState<string>('')
+    const { Login } = useAuthContext();
 
     const handleLogin = async () => {
-        try {
-            // console.log(curEmail, curPassword)
-            const res = await fetch("http://localhost:3000/login", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ email: curEmail, password: curPassword }),
-                credentials: "include"
-
-            })
-            const data = await res.json();
-
-        }
-        catch (err) {
-            console.log(err)
+        const success = await (Login(curEmail, curPassword))
+        if (success) {
+            navigate("/")
         }
     }
+
     return (
         <>
             <div className="min-h-screen flex justify-center items-center bg-slate-50">
