@@ -23,9 +23,14 @@ export default function Todo() {
         loadResponse();
     }, [])
 
+    // const addSubTodo = async () => {
+    //
+    // }
+
     const addTodo = async () => {
         try {
 
+            setTodos(todos => [...todos, data])
             const res = await fetch(`${API_URL}/todos`, {
                 method: "POST",
                 headers: {
@@ -41,8 +46,9 @@ export default function Todo() {
                 throw new Error(data.message)
             }
 
+            console.log(data.id)
+
             setError('');
-            setTodos(todos => [...todos, data])
             setCurTodo('')
         }
         catch (err) {
@@ -52,6 +58,7 @@ export default function Todo() {
 
     const deleteTodo = async (id: number) => {
         try {
+            setTodos(todos => todos.filter(todo => todo.id !== deletedEntry.todo.id))
             const res = await fetch(`${API_URL}/todos/${id}`, {
                 method: "DELETE",
                 headers: {
@@ -60,7 +67,6 @@ export default function Todo() {
                 credentials: "include"
             });
             const deletedEntry = await res.json();
-            setTodos(todos => todos.filter(todo => todo.id !== deletedEntry.todo.id))
             console.log(deletedEntry)
         }
         catch (err) {
@@ -70,6 +76,7 @@ export default function Todo() {
 
     const toggleTodo = async (id: number) => {
         try {
+            setTodos(todos => todos.map(todo => todo.id == patchedEntry.todo.id ? patchedEntry.todo : todo))
             const res = await fetch(`${API_URL}/todos/${id}/toggle`, {
                 method: "PATCH",
                 headers: {
@@ -78,7 +85,6 @@ export default function Todo() {
                 credentials: "include"
             });
             const patchedEntry = await res.json();
-            setTodos(todos => todos.map(todo => todo.id == patchedEntry.todo.id ? patchedEntry.todo : todo))
             console.log(patchedEntry)
         }
         catch (err) {

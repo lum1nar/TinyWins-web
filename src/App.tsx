@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
 import Todo from "./Todo.tsx"
 import Login from "./Login.tsx"
 import Register from "./Register.tsx"
+import Test from "./Test.tsx"
 import { AuthProvider } from "./AuthContext.tsx"
 import { ProtectedRoute } from './ProtectedRoute.tsx'
 
@@ -24,6 +25,8 @@ function App() {
                     } />
                     <Route path='/login' element={<Login />} />
                     <Route path='/register' element={<Register />} />
+                    <Route path='/test' element={<Test />} />
+
                 </Routes>
             </Router>
         </AuthProvider >

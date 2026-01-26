@@ -8,7 +8,7 @@ interface AuthContextType {
     user: User;
     isLoggedIn: boolean;
     loading: boolean;
-    Login: (email: string, passwrod: string) => Promise<boolean>;
+    Login: (email: string, password: string) => Promise<boolean>;
     Logout: () => Promise<void>
 
 }
@@ -68,6 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             setLoading(true);
             // console.log(curEmail, curPassword)
             console.log(API_URL)
+
             console.log(import.meta.env.VITE_NODE_ENV)
             console.log(import.meta.env.VITE_API_URL)
 
