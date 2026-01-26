@@ -30,7 +30,7 @@ export default function Todo() {
     const addTodo = async () => {
         try {
 
-            setTodos(todos => [...todos, data])
+            setTodos(todos => [...todos, { id: Date.now(), title: curTodo, completed: false, notes: "" }])
             const res = await fetch(`${API_URL}/todos`, {
                 method: "POST",
                 headers: {
@@ -58,7 +58,7 @@ export default function Todo() {
 
     const deleteTodo = async (id: number) => {
         try {
-            setTodos(todos => todos.filter(todo => todo.id !== deletedEntry.todo.id))
+            setTodos(todos => todos.filter(todo => todo.id != id))
             const res = await fetch(`${API_URL}/todos/${id}`, {
                 method: "DELETE",
                 headers: {
@@ -76,7 +76,11 @@ export default function Todo() {
 
     const toggleTodo = async (id: number) => {
         try {
-            setTodos(todos => todos.map(todo => todo.id == patchedEntry.todo.id ? patchedEntry.todo : todo))
+            setTodos(todos =>
+                todos.map(todo =>
+                    todo.id === id
+                        ? { ...todo, completed: !todo.completed }
+                        : todo))
             const res = await fetch(`${API_URL}/todos/${id}/toggle`, {
                 method: "PATCH",
                 headers: {
