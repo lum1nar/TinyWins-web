@@ -31,6 +31,8 @@ export default function Todo() {
         try {
 
             setTodos(todos => [...todos, { id: Date.now(), title: curTodo, completed: false, notes: "" }])
+            setError('');
+            setCurTodo('')
             const res = await fetch(`${API_URL}/todos`, {
                 method: "POST",
                 headers: {
@@ -48,8 +50,6 @@ export default function Todo() {
 
             console.log(data.id)
 
-            setError('');
-            setCurTodo('')
         }
         catch (err) {
             console.log(err)
